@@ -18,10 +18,10 @@ def banner():
         d=min(x,vw-1-x)/300; v=int(255*(0 if d<=0 else 1 if d>=1 else d*d*(3-2*d)))
         for y in range(H): px[x,y]=v
     txt=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(txt)
-    f=ImageFont.truetype(str(PF/"src/fonts/GeistSerif-Regular.ttf"),60); role=ImageFont.truetype(str(PF/"src/fonts/Geist-Regular.otf"),36)
-    base=H//2+16; x=70
+    f=ImageFont.truetype(str(PF/"src/fonts/GeistSerif-Regular.ttf"),44); role=ImageFont.truetype(str(PF/"src/fonts/Geist-Regular.otf"),28)
+    base=H//2+12; x=70
     for i,c in enumerate("Shobin Thomas"):      # -2% tracking, as on shobin.art
-        d.text((x+f.getlength("Shobin Thomas"[:i])-i*1.2,base),c,font=f,fill=PAPER,anchor="ls")
+        d.text((x+f.getlength("Shobin Thomas"[:i])-i*0.9,base),c,font=f,fill=PAPER,anchor="ls")
     d.text((W-70,base),"Concept Designer",font=role,fill=PAPER,anchor="rs")
     seqs=[]
     for (t,l),ty in zip(shots,top):
