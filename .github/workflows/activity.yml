@@ -1,0 +1,19 @@
+name: Refresh stats and commit graph
+on:
+  schedule: [{ cron: "17 2 * * *" }]
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write }
+concurrency: { group: activity, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_activity.py dist
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      # the drawings live on their own branch, so main keeps a clean history
+      - run: |
+          cd dist && git init -q -b output && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Refresh"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" output
